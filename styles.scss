@@ -1,0 +1,95 @@
+body {
+  background: radial-gradient(circle, #ffe6f0, #ffc1dc);
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+.title {
+  color: #7a2e5c;
+  letter-spacing: 0.35em;
+  font-size: 1rem;
+  margin: 2.5em 0;
+  text-transform: uppercase;
+}
+
+.keyboard {
+  display: flex;
+  flex-direction: column;
+}
+
+.row {
+  display: flex;
+  list-style: none;
+}
+
+li {
+  height: 3em;
+  width: 3em;
+  margin: 0.35em;
+  border-radius: 0.6em;
+  line-height: 3em;
+  text-align: center;
+  font-size: 0.95em;
+  color: #5a2a3a;
+  transition: 0.3s;
+}
+
+/* Tamaños especiales */
+#tab { width: 5em; }
+#caps { width: 6em; }
+#left-shift, #right-shift { width: 8em; }
+#enter { width: 6em; }
+#back { width: 5em; }
+
+/* Paleta por dedos */
+.pinky {
+  background: #ff9acb;
+  border: 2px solid #ff7eb8;
+}
+
+.ring {
+  background: #ffc8a2;
+  border: 2px solid #ffb37c;
+}
+
+.middle {
+  background: #ffe08a;
+  border: 2px solid #ffd45c;
+}
+
+.pointer1st {
+  background: #b8f2e6;
+  border: 2px solid #89e0d1;
+}
+
+.pointer2nd {
+  background: #cdb4db;
+  border: 2px solid #b392c8;
+}
+
+/* Estados */
+.selected {
+  background: transparent;
+  animation: vibrate 0.3s linear infinite;
+}
+
+.hit {
+  animation: hit 0.25s ease;
+}
+
+@keyframes hit {
+  0% { transform: scale(1.15); }
+  100% { transform: scale(1); }
+}
+
+@keyframes vibrate {
+  0% { transform: translate(0); }
+  25% { transform: translate(-2px, 2px); }
+  50% { transform: translate(2px, -2px); }
+  75% { transform: translate(-2px, -2px); }
+  100% { transform: translate(0); }
+}
